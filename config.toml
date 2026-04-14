@@ -1,0 +1,7 @@
+[theme]
+base="light"
+primaryColor="#0047AB"                # Azul principal (botões)
+backgroundColor="#F5F5DC"             # Bege (fundo)
+secondaryBackgroundColor="#FFFFFF"    # Caixas
+textColor="#262730"                   # Texto
+font="sans serif"
