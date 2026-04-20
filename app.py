@@ -19,6 +19,7 @@ def login(usuario, senha):
     except FileNotFoundError:
         st.error("Arquivo não encontrado")
     return False
+    
 #Função criada para facilitar a criação de "cards" no site
 def criar_conteudo(titulo, texto, imagem, nomelink, link):
     col1, col2 = st.columns([1, 1], gap="large")
@@ -37,7 +38,7 @@ def criar_conteudo(titulo, texto, imagem, nomelink, link):
 
 #Tela de Login
 if 'logado' not in st.session_state:
-    st.session_state['logado']
+    st.session_state['logado'] = False
     
 if not st.session_state['logado']:
     st.title('Login')
