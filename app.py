@@ -43,12 +43,12 @@ if not st.session_state['logado']:
     usuario = st.text_input("Usuario")
     senha = st.text_input("Senha", type="password")
 
-if st.button("ENTRAR"):
-    if login(usuario, senha):
-        st.session_state['logado'] = True
-        st.rerun()
-    else:
-        st.error("Usuário ou senha inválidos!")
+    if st.button("ENTRAR"):
+        if login(usuario, senha):
+            st.session_state['logado'] = True
+            st.rerun()
+        else:
+            st.error("Usuário ou senha inválidos!")
 
 else:
     #Título da página
