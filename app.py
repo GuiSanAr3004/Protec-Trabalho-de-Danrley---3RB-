@@ -37,7 +37,7 @@ def criar_conteudo(titulo, texto, imagem, nomelink, link):
 if 'logado' not in st.session_state:
     st.session_state['logado']
     
-if not st.session_state['logado´]:
+if not st.session_state['logado']:
     st.title('Login')
     usuario = st.text_input("Usuario")
     senha = st.text_input("Senha", type="password")
