@@ -10,12 +10,10 @@ def login(usuario, senha):
         with open("usuarios.txt", "r") as login:
             for linha in login:
                 dados = linha.strip().split(":")
-
-            if len(dados) == 2:
-                validar_usuario, validar_senha = dados
-
-                if validar_usuario == usuario and validar_senha == senha:
-                    return True
+                if len(dados) == 2:
+                    validar_usuario, validar_senha = dados
+                    if validar_usuario == usuario and validar_senha == senha:
+                        return True
     except FileNotFoundError:
         st.error("Arquivo não encontrado")
     return False
