@@ -4,6 +4,19 @@ from groq import Groq
 #Definição do layout da pagina
 st.set_page_config(page_title="Proteção Contra Golpes", layout= "centered")
 
+#login do site
+def login(usuario, senha):
+    try:
+        with open("usuarios.txt", "r") as login:
+            for linha in login:
+                dados = linha.strip().split(":")
+
+            if len(dados) == 2:
+                validar_usuario, validar_senha = dados
+
+                if validar_usuario == usuario and validar_senha == senha:
+                    return True
+
 #Função criada para facilitar a criação de "cards" no site
 def criar_conteudo(titulo, texto, imagem, nomelink, link):
     col1, col2 = st.columns([1, 1], gap="large")
@@ -19,6 +32,22 @@ def criar_conteudo(titulo, texto, imagem, nomelink, link):
         st.image(imagem, use_container_width=True)
 
     st.divider()
+
+#Tela de Login
+if 'logado' not in st.session_state:
+    st.session_state['logado']
+    
+if not st.session_state['logado´]:
+    st.title('Login')
+    usuario = st.text_input("Usuario")
+    senha = st.text_input("Senha", type="password")
+
+if st.button("ENTRAR"):
+    if login(usuario, senha):
+        st.session_state['logado'] = True
+        st.rerun()
+    else:
+        st.error("Usuário ou senha inválidos!")
 #Título da página
 st.title("PROTEC+: PROTEÇÃO PARA IDOSOS")
 
