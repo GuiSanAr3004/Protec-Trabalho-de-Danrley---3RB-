@@ -16,9 +16,9 @@ def login(usuario, senha):
 
                 if validar_usuario == usuario and validar_senha == senha:
                     return True
-except FileNotFoundError:
-    st.error("Arquivo não encontrado")
-return False
+    except FileNotFoundError:
+        st.error("Arquivo não encontrado")
+    return False
 #Função criada para facilitar a criação de "cards" no site
 def criar_conteudo(titulo, texto, imagem, nomelink, link):
     col1, col2 = st.columns([1, 1], gap="large")
