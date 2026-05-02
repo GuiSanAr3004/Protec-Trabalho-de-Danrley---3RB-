@@ -157,6 +157,9 @@ elif menu == "CHATBOT":
         st.session_state.messages.append({"role": "assistant", "content": resposta})
 
 elif menu == "ÁREA FAMILIAR":
+    aba1, aba2, aba3, aba4, aba5 = st.tabs(["VISÃO GERAL", "ATIVIDADE RECENTE", "ALERTAS", "ORIENTAÇÕES", "SUPORTE"])
+    
+    with aba1:
         criar_conteudo(
             "ÁREA FAMILIAR",
             
