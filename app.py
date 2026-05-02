@@ -27,7 +27,7 @@ def criar_conteudo(titulo, texto, imagem, nomelink, link):
 st.title("PROTEC+: PROTEÇÃO PARA IDOSOS")
 
 #Menus (Substituí as antigas abas)
-menu = st.sidebar.radio("PROTEC+", ["QUEM NÓS SOMOS", "GOLPES COMUNS", "CHATBOT"])
+menu = st.sidebar.radio("PROTEC+", ["QUEM NÓS SOMOS", "GOLPES COMUNS", "CHATBOT", "ÁREA FAMILIAR"])
 
 #QUEM NÓS SOMOS
 if menu == "QUEM NÓS SOMOS":
@@ -155,3 +155,14 @@ elif menu == "CHATBOT":
         resposta = chat_completion.choices[0].message.content
         st.markdown(resposta)
         st.session_state.messages.append({"role": "assistant", "content": resposta})
+
+elif menu == "ÁREA FAMILIAR":
+        criar_conteudo(
+            "ÁREA FAMILIAR"
+            
+            """
+            Acompanhe e proteja quem você ama.
+
+            Aqui você pode monitorar atividades, receber alertas e ajudar seu familiar idoso a navegar com mais segurança.
+            """
+            
