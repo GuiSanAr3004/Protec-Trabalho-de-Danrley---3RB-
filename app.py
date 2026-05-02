@@ -158,11 +158,16 @@ elif menu == "CHATBOT":
 
 elif menu == "ÁREA FAMILIAR":
         criar_conteudo(
-            "ÁREA FAMILIAR"
+            "ÁREA FAMILIAR",
             
             """
             Acompanhe e proteja quem você ama.
 
             Aqui você pode monitorar atividades, receber alertas e ajudar seu familiar idoso a navegar com mais segurança.
-            """
+            """,
+
+            "areaf.png",
+            "",
+            "",
+        )
             
